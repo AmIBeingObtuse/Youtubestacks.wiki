@@ -1,14 +1,68 @@
-How to reset a nextcloud aio password
+# 🔐 How to Reset a Nextcloud AIO Admin Password
 
-Reset password nextcloud
+This guide explains how to reset the admin password for a **Nextcloud All-In-One (AIO)** instance using the command line.
 
-The right container would be nextcloud-aio-nextcloud.
+---
 
-```
+### 📋 Prerequisites
+
+* **Access:** Terminal access to the host machine.
+* **Service:** Docker must be installed and running.
+* **Permissions:** You need `sudo` or root privileges.
+
+---
+
+### 🚀 Step-by-Step Instructions
+
+#### 1. Access the Nextcloud Container
+
+The Nextcloud AIO instance runs several containers. You must execute the reset command inside the `nextcloud-aio-nextcloud` container.
+
+**Run the following command:**
+
+```bash
 sudo docker exec -it nextcloud-aio-nextcloud bash
-```
 
 ```
-$ sudo -u www-data php /var/www/nextcloud/occ user:resetpassword admin
+
+#### 2. Reset the Password
+
+Inside the container shell, use the Nextcloud `occ` utility.
+
+> [!IMPORTANT]
+> 💡 If your username is not "admin", replace the word `admin` at the end of the command with your specific username.
+
+**Run this command:**
+
+```bash
+sudo -u www-data php /var/www/nextcloud/occ user:resetpassword admin
+
 ```
-https://help.nextcloud.com/t/reset-or-create-new-admin-user-from-cli-in-docker-environment/170964/2
+
+#### 3. Follow the Prompts ⌨️
+
+The terminal will ask you to:
+
+1. **Enter** the new password.
+2. **Confirm** the new password.
+
+Type `exit` when finished to return to your main terminal. ✅
+
+---
+
+### ⚡ Quick Method (One-Liner)
+
+Use this command to reset the password without entering the container shell manually:
+
+```bash
+sudo docker exec --user www-data -it nextcloud-aio-nextcloud php /var/www/nextcloud/occ user:resetpassword admin
+
+```
+
+---
+
+### 🔗 References
+
+* 🌐 [[Nextcloud Community: Reset or create new admin user from CLI](https://help.nextcloud.com/t/reset-or-create-new-admin-user-from-cli-in-docker-environment/170964/2)](https://help.nextcloud.com/t/reset-or-create-new-admin-user-from-cli-in-docker-environment/170964/2)
+
+---
