@@ -46,7 +46,7 @@ docker run -d \
 
 Once the container is running, you must link it to Prowlarr as an Indexer Proxy.
 
-1. Open **Prowlarr** and go to **Settings** > **Indexers**.
+1. Open **Prowlarr** and go to **Settings** > **Indexers**. (Note this is different from the primary list of torrent/usenet indexers. Different screen altogether. 
 2. Click the **+ (Plus)** button to add a new proxy.
 3. Select **FlareSolverr** from the list.
 4. Fill in the following details:
