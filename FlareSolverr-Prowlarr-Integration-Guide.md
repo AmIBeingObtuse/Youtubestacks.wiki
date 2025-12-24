@@ -2,6 +2,8 @@
 
 This guide explains how to deploy **FlareSolverr** using Docker and integrate it with **Prowlarr** to bypass Cloudflare security challenges and captchas.
 
+Images below.
+
 ---
 
 
@@ -84,3 +86,13 @@ FlareSolverr will only be used for indexers that you specifically tag. This prev
 
 > [!TIP]
 > If you are running multiple instances of FlareSolverr for different locations, you can use unique tags like `flare-uk` or `flare-us` to route specific indexers to specific proxies.
+
+Images below:
+
+<img width="720" height="191" alt="Screenshot 2025-12-24 050259" src="https://github.com/user-attachments/assets/e351d162-a926-478d-a503-be124ffa49f2" />
+<img width="691" height="213" alt="Screenshot 2025-12-24 050045" src="https://github.com/user-attachments/assets/400b8cea-61bb-4819-86d3-ee525a08c041" />
+<img width="717" height="177" alt="Screenshot 2025-12-24 045812" src="https://github.com/user-attachments/assets/d53bb45b-2558-45b9-9027-0ec07f53f3f6" />
+<img width="674" height="173" alt="Screenshot 2025-12-24 050305" src="https://github.com/user-attachments/assets/60034874-8ede-4907-9cbb-6eb1e3ef927e" />
+<img width="713" height="851" alt="Screenshot 2025-12-24 050542" src="https://github.com/user-attachments/assets/0e387ea7-660d-4f45-94e6-d89e27112130" />
+<img width="714" height="371" alt="Screenshot 2025-12-24 050524" src="https://github.com/user-attachments/assets/48b19f21-ed7a-4d8e-a97e-bbc834f58015" />
+<img width="563" height="266" alt="Screenshot 2025-12-24 050518" src="https://github.com/user-attachments/assets/4a3a7242-5ab9-4629-8bfd-8c82ae40b43a" />
