@@ -6,6 +6,8 @@ Your data is safe. CasaOS was just a "dashboard" or remote control for your driv
 
 Follow these steps to get your files back.
 
+You can also watch my video on uninstalling CasaOS safely here... https://youtu.be/1UQO0fDhegY?si=lIPSysuPhUzooINN
+
 ---
 
 ## 🛠️ Prerequisites
