@@ -102,3 +102,59 @@ Want to see the health of your 18TB drives? Use these commands:
 
 * **Check RAID Status:** `cat /proc/mdstat`
 * **Detailed Health Report:** `sudo mdadm --detail /dev/md127`
+
+---
+
+## 🛠️ Deep Dive: What does `assemble --scan` actually do?
+
+When you run `sudo mdadm --assemble --scan`, you are telling the Linux kernel to perform a **Discovery Mission**:
+
+1. **Header Scanning:** Linux looks at every connected disk (your 18TB drives) and reads the "Superblock" (a small hidden section at the start of the drive).
+2. **Metadata Matching:** It looks for a "RAID Signature." If it finds three disks that all have the same **Array UUID**, it realizes they are part of a team.
+3. **Logical Assembly:** It links those physical disks into a single logical device (e.g., `/dev/md127`) and starts the driver so the OS can talk to the data.
+
+---
+
+## ❓ What if it doesn't "Auto-Find" the array?
+
+Sometimes, the system won't find the array automatically if the metadata is "stale" or if the drives were moved from a different controller. Here is how to handle that:
+
+### Option A: Force a Direct Assembly
+
+If the scan fails, you can manually point Linux to the specific drives you know are part of the RAID.
+
+```bash
+# Replace /dev/sdX with your actual 18TB drive letters (e.g., sda, sdb, sdc)
+sudo mdadm --assemble --run /dev/md127 /dev/sdX /dev/sdY /dev/sdZ
+
+```
+
+### Option B: The "Incremental" Assembly
+
+If the array is stubborn, you can tell `mdadm` to add the drives one by one.
+
+```bash
+sudo mdadm --assemble --incremental /dev/sdX
+sudo mdadm --assemble --incremental /dev/sdY
+sudo mdadm --assemble --incremental /dev/sdZ
+
+```
+
+### Option C: Examining the Disks
+
+If you aren't sure which drives are which, "interrogate" a single drive to see what RAID it thinks it belongs to:
+
+```bash
+sudo mdadm --examine /dev/sda1
+
+```
+
+> **Viewers Note:** If this command says `No md superblock detected`, then that specific drive is either blank or not part of your RAID.
+
+---
+
+## ⚠️ Important Warning
+
+If the scan fails and you see an error like `Device or resource busy`, it usually means the OS has already partially claimed the drives. Run `cat /proc/mdstat` to see if the RAID is already there but just misnamed (like `md126` instead of `md127`).
+
+---
