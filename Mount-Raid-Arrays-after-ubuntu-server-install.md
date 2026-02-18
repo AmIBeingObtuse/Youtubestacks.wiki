@@ -102,7 +102,3 @@ Want to see the health of your 18TB drives? Use these commands:
 
 * **Check RAID Status:** `cat /proc/mdstat`
 * **Detailed Health Report:** `sudo mdadm --detail /dev/md127`
-
----
-
-**Would you like me to create a second Markdown file for the "Simulation" part of your video where we used the 1GB image files?**
