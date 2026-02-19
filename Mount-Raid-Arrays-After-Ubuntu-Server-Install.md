@@ -61,7 +61,9 @@ Linux needs a folder to "attach" the RAID to. We will create a professional path
 sudo mkdir -p /mnt/Main_Storage
 
 ```
-
+```
+sudo mount /dev/md127 /mnt/Main_Storage
+```
 ---
 
 ## 🛠️ Step 5: Make it Permanent (The "No-Fail" Mount)
