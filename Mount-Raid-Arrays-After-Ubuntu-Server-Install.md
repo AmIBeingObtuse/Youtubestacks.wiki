@@ -67,7 +67,6 @@ UUID=7b31a8a9-78c0-4660-a69a-f9334dcf45dd  /mnt/Main_Storage  ext4  defaults,nof
 ### 💡 Why these settings?
 
 * **`nofail`**: If a drive dies or is unplugged, your ZimaBoard will still boot up so you can fix it.
-* **`timeout=10`**: Tells the system not to wait more than 10 seconds for the RAID to appear during boot.
 
 ---
 
