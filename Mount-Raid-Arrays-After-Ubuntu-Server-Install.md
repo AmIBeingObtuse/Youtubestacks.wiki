@@ -58,7 +58,7 @@ sudo nano /etc/fstab
 
 2. **Add this line to the bottom** (using your UUID):
 ```text
-UUID=7b31a8a9-78c0-4660-a69a-f9334dcf45dd  /mnt/Main_Storage  ext4  defaults,nofail,x-systemd.device-timeout=10  0  2
+UUID=7b31a8a9-78c0-4660-a69a-f9334dcf45dd  /mnt/Main_Storage  ext4  defaults,nofail  0  2
 
 ```
 
