@@ -17,7 +17,26 @@ sudo mdadm --assemble --scan
 
 ---
 
-## 🔍 Step 2: Identify Your RAID
+## 💾 Step 2: Save the Configuration (The `sudo tee` Step)
+
+**Don't skip this!** Even if the array is assembled, Ubuntu needs a record of it to ensure it starts correctly every time you reboot. We pipe the current scan details into the configuration file.
+
+```bash
+# Save the current RAID configuration so it survives a reboot
+sudo mdadm --detail --scan | sudo tee -a /etc/mdadm/mdadm.conf
+
+# Update the boot image to include the new RAID info
+sudo update-initramfs -u
+
+```
+
+### 💡 Why `sudo tee`?
+
+Normal redirection (`>`) doesn't work well with `sudo`. Using `tee -a` (append) allows you to write the RAID's "fingerprint" into the protected system config file safely.
+
+---
+
+## 🔍 Step 3: Identify Your RAID
 
 Now, let's verify that the array is active and find its **UUID**. The UUID is a unique "fingerprint" that ensures we mount the correct disks every time.
 
@@ -34,7 +53,7 @@ sudo blkid /dev/md127
 
 ---
 
-## 📁 Step 3: Create a Mount Point
+## 📁 Step 4: Create a Mount Point
 
 Linux needs a folder to "attach" the RAID to. We will create a professional path at `/mnt/Main_Storage`.
 
@@ -45,7 +64,7 @@ sudo mkdir -p /mnt/Main_Storage
 
 ---
 
-## 🛠️ Step 4: Make it Permanent (The "No-Fail" Mount)
+## 🛠️ Step 5: Make it Permanent (The "No-Fail" Mount)
 
 To ensure your RAID mounts automatically when you reboot—and to prevent your server from crashing if a drive is missing—we must edit the File Systems Table (`fstab`).
 
@@ -64,13 +83,9 @@ UUID=7b31a8a9-78c0-4660-a69a-f9334dcf45dd  /mnt/Main_Storage  ext4  defaults,nof
 
 
 
-### 💡 Why these settings?
-
-* **`nofail`**: If a drive dies or is unplugged, your ZimaBoard will still boot up so you can fix it.
-
 ---
 
-## ✅ Step 5: Test the Configuration
+## ✅ Step 6: Test the Configuration
 
 **Never reboot without testing your fstab first!** If there is a typo, this command will catch it.
 
@@ -85,13 +100,13 @@ df -h | grep Main_Storage
 
 ---
 
-## 🏠 Step 6: View in CasaOS
+## 🏠 Step 7: View in CasaOS
 
 Once the RAID is mounted at `/mnt/Main_Storage`, CasaOS will automatically see it.
 
 1. Open the **CasaOS Dashboard**.
 2. Go to the **Files** app.
-3. **Main_Storage** will now appear as a usable drive for your media and containers! 🎊
+3. **Main_Storage** will now appear as a usable drive in the file explorer, under root and under mnt! 🎊
 
 ---
 
