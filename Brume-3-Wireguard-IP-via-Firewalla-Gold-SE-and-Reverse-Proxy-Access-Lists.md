@@ -7,9 +7,9 @@ By default, the GL.iNet Brume 3 (GL-MT5000) acts as an edge router and masquerad
 This guide details how to disable NAT on the Brume 3, set up static routing on a Firewalla Gold SE, and configure Nginx Proxy Manager (NPM) to recognize and allow the true WireGuard IPs.
 
 ## 📋 Prerequisites
-* **Primary Router/Firewall:** Firewalla Gold SE (handling local DHCP/DNS) - https://firewalla.com/?rfsn=7967250.640af7
-* **VPN Gateway:** GL.iNet Brume 3 GL-MT5000 running WireGuard Server - https://link.gl-inet.com/mt5000-kltechvideos-amazonuk-260317
-* **Reverse Proxy:** Nginx Proxy Manager Plus - https://github.com/ZoeyVid/NPMplus
+* **Primary Router/Firewall:** Firewalla Gold SE (handling local DHCP/DNS) - [https://firewalla.com/?rfsn=7967250.640af7](https://firewalla.com/?rfsn=7967250.640af7)
+* **VPN Gateway:** GL.iNet Brume 3 GL-MT5000 running WireGuard Server - [https://link.gl-inet.com/mt5000-kltechvideos-amazonuk-260317](https://link.gl-inet.com/mt5000-kltechvideos-amazonuk-260317)
+* **Reverse Proxy:** Nginx Proxy Manager Plus - [https://github.com/ZoeyVid/NPMplus](https://github.com/ZoeyVid/NPMplus)
 
 ---
 
@@ -22,7 +22,6 @@ Before disabling NAT on the VPN gateway, the primary firewall must know how to r
 4. **On** All Devices
 5. **Interface** LAN1 or whatever your Brume 3 network is on.
 6. **Next Hop** The ip address of the Brume 3 in my case this was 192.168.1.242
-
 
 ---
 
@@ -67,6 +66,19 @@ Because NPM is now receiving requests from the actual WireGuard IP (`10.23.0.x`)
    * **IP Address:** `10.23.0.2` *(or `10.23.0.0/24` to allow the whole VPN subnet)*
    * **Directive:** `Allow`
 5. Click **Save**.
+
+---
+
+## 🌐 Step 4: Enable Internet Access via Firewalla NAT
+Because we bypassed the Brume 3's NAT, the Firewalla needs to know it is allowed to NAT this "foreign" subnet out to the wider internet. Otherwise, your VPN clients will only have local network access!
+
+1. Open the **Firewalla App**.
+2. Navigate to **Network** -> **NAT Settings** -> **Source Networks**.
+3. Tap **Add Source Network**.
+4. Enter your WireGuard subnet: `10.23.0.1/24` *(You can confirm your exact subnet in the Brume UI under VPN > Wireguard Server > Tunnel Address).*
+5. Save your settings.
+
+---
 
 ## 🎉 Verification
 Connect a client to your WireGuard VPN and access a service routed through NPM. Check your Nginx Proxy Manager proxy host logs or your application logs (like Nextcloud or Emby). You will now see the true `10.23.0.x` IP address making the request, ensuring accurate logging and security auditing!
