@@ -1,0 +1,76 @@
+***
+
+# 🚀 Exposing True WireGuard Client IPs: GL.iNet Brume 3 to Firewalla & NPM
+
+By default, the GL.iNet Brume 3 (GL-MT5000) acts as an edge router and masquerades (NATs) all incoming WireGuard VPN traffic. When sitting behind a primary router/firewall, this results in all VPN traffic appearing as the Brume's local LAN IP (e.g., `192.168.1.242`) rather than the true VPN client IP (e.g., `10.23.0.2`). 
+
+This guide details how to disable NAT on the Brume 3, set up static routing on a Firewalla Gold SE, and configure Nginx Proxy Manager (NPM) to recognize and allow the true WireGuard IPs.
+
+## 📋 Prerequisites
+* **Primary Router/Firewall:** Firewalla Gold SE (handling local DHCP/DNS) - https://firewalla.com/?rfsn=7967250.640af7
+* **VPN Gateway:** GL.iNet Brume 3 GL-MT5000 running WireGuard Server - https://link.gl-inet.com/mt5000-kltechvideos-amazonuk-260317
+* **Reverse Proxy:** Nginx Proxy Manager Plus - https://github.com/ZoeyVid/NPMplus
+
+---
+
+## 🗺️ Step 1: Configure Static Routing on Firewalla
+Before disabling NAT on the VPN gateway, the primary firewall must know how to route return traffic back to the WireGuard subnet.
+
+1. Open the **Firewalla App**.
+2. Navigate to **Routes** -> **Add Route**
+3. **Matching:** `10.23.0.0/24` *(Adjust to match your specific WireGuard subnet on Brume 3)*.
+4. **On** All Devices
+5. **Interface** LAN1 or whatever your Brume 3 network is on.
+6. **Next Hop** The ip address of the Brume 3 in my case this was 192.168.1.242
+
+
+---
+
+## 🔓 Step 2: Disable Masquerading (NAT) on the Brume 3
+With the return route established, you can safely stop the Brume 3 from hiding the client IPs. This can be done via the LuCI web interface or SSH.
+
+### Option A: via LuCI (Web Interface)
+1. Log into the GL.iNet admin panel and navigate to **System** -> **Advanced Settings** -> **LuCI**.
+2. Go to **Network** -> **Firewall**.
+3. Scroll down to the **Zones** section.
+4. Locate the **wan=>Reject** zone.
+5. Uncheck the box in the **Masquerading** column.
+6. Click **Save & Apply**.
+
+### Option B: via SSH (Command Line)
+1. SSH into the Brume 3: `ssh root@192.168.1.242`
+2. Edit the firewall configuration: `vi /etc/config/firewall`
+3. Locate the `config zone` block for `wan`.
+4. Change `option masq '1'` to `option masq '0'`:
+   ```text
+   config zone
+           option name 'wan'
+           list network 'wan'
+           list network 'wan6'
+           option input 'REJECT'
+           option output 'ACCEPT'
+           option forward 'REJECT'
+           option masq '0'
+           option mtu_fix '1'
+   ```
+5. Restart the firewall: `/etc/init.d/firewall restart`
+
+---
+
+## 🛡️ Step 3: Update Nginx Proxy Manager Access Lists
+Because NPM is now receiving requests from the actual WireGuard IP (`10.23.0.x`) instead of the local LAN IP, any strict Access Lists will block the traffic with a `403 Forbidden` error.
+
+1. Log into the **Nginx Proxy Manager Plus or your Reverse Proxy** dashboard.
+2. Navigate to **Access Lists**.
+3. Edit the Access List applied to your internal services.
+4. Under the **Access** tab, add a new rule to allow your VPN traffic:
+   * **IP Address:** `10.23.0.2` *(or `10.23.0.0/24` to allow the whole VPN subnet)*
+   * **Directive:** `Allow`
+5. Click **Save**.
+
+## 🎉 Verification
+Connect a client to your WireGuard VPN and access a service routed through NPM. Check your Nginx Proxy Manager proxy host logs or your application logs (like Nextcloud or Emby). You will now see the true `10.23.0.x` IP address making the request, ensuring accurate logging and security auditing!
+
+If this is not working as it did for me, then you most certainly have a rule on the firewalla blocking this. You will need to create an allow rule from the wireguard ip to the service or network on your firewalla setup.
+
+***
