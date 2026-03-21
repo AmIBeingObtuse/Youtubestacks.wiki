@@ -75,7 +75,7 @@ Because we bypassed the Brume 3's NAT, the Firewalla needs to know it is allowed
 1. Open the **Firewalla App**.
 2. Navigate to **Network** -> **NAT Settings** -> **Source Networks**.
 3. Tap **Add Source Network**.
-4. Enter your WireGuard subnet: `10.23.0.1/24` *(You can confirm your exact subnet in the Brume UI under VPN > Wireguard Server > Tunnel Address).*
+4. Enter your WireGuard subnet: `10.23.0.0/24` *(You can confirm your exact subnet in the Brume UI under VPN > Wireguard Server > Tunnel Address).*
 5. Save your settings.
 
 ---
