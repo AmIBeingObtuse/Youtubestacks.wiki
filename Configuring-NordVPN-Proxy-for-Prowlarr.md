@@ -1,3 +1,6 @@
+## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
+
+
 # 🌐 Configuring NordVPN Proxy for Prowlarr
 
 This guide provides a step-by-step walkthrough for routing your **Prowlarr** indexer traffic through a **NordVPN SOCKS5 proxy**. This setup enhances privacy and can help bypass ISP-level blocking.
