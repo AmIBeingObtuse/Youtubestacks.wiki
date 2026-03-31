@@ -1,3 +1,6 @@
+## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
+
+
 # 🚀 FlareSolverr Integration Guide
 
 This guide explains how to deploy **FlareSolverr** using Docker and integrate it with **Prowlarr** to bypass Cloudflare security challenges and captchas.
