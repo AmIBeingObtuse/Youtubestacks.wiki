@@ -1,3 +1,6 @@
+## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
+
+
 # 🛡️ Firewalla Guide: Restricting SSH Access
 
 This guide explains how to configure your [Firewalla](https://firewalla.com/?rfsn=7967250.640af7) to ensure only **one specific device** (e.g., your tablet) can SSH into your home server, while blocking all other local traffic. 
