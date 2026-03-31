@@ -1,3 +1,6 @@
+## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
+
+
 # 🔐 How to Reset a Nextcloud AIO Admin Password
 
 This guide explains how to reset the admin password for a **Nextcloud All-In-One (AIO)** instance using the command line.
