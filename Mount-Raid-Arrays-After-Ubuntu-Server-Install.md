@@ -1,3 +1,6 @@
+## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
+
+
 # 🛡️ Ubuntu RAID 5: Post-Install Mounting & Recovery Guide
 
 If you created a RAID 5 array during the Ubuntu Server installation but it isn't showing up in your file system or **CasaOS**, this guide will help you "import" that storage, mount it safely, and make it permanent.
