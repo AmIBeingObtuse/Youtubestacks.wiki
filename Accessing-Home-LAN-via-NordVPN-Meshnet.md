@@ -1,6 +1,8 @@
 
 ## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
 
+## Alternatively donate a Kofi 🙌😎🙏
+https://ko-fi.com/kltechvideos
 
 # 🏠 Accessing Home LAN via NordVPN Meshnet
 
