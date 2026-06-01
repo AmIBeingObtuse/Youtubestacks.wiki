@@ -1,8 +1,8 @@
-
-## Feeling appreciative? Please subscribe to my youtube channel www.youtube.com/@kltechvideos
-
-## Alternatively donate a Kofi 🙌😎🙏
-https://ko-fi.com/kltechvideos
+## Support the Channel ☕
+If you found this guide helpful and are having a good day, consider supporting the channel:
+ * **Buy me a KO-FI:** https://www.ko-fi.com/kltechvideos
+ * **Follow on X (Twitter):** https://x.com/kltechvideos (Help me beat the algorithm! 😂)
+ * **Subscribe on YT (YouTube):** https://www.youtube.com/@kltechvideos
 
 # 🏠 Accessing Home LAN via NordVPN Meshnet
 
