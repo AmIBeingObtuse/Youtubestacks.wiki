@@ -1,3 +1,11 @@
+## Support the Channel ☕
+If you found this guide helpful and are feeling extra appreciative, consider supporting the channel:
+ * **Donate me a KO-FI:** https://www.ko-fi.com/kltechvideos
+ * **Follow on X (Twitter):** https://x.com/kltechvideos (Help me beat the algorithm! 😂)
+ * **Subscribe on YT (YouTube):** https://www.youtube.com/@kltechvideos
+ * **Checkout the Blog for more cool projects!:** https://blog.kltechvideos.co.uk
+ * **Don't forget to let me know what content you are watching or reading on my socials!**
+
 # Firewalla Cascaded VPN Guide 🛡️
 
 This configuration allows you to connect to your home network via **WireGuard** and then "cascade" that traffic out through a **Third-Party VPN** (like NordVPN). 
