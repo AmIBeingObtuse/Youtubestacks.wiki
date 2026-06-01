@@ -3,6 +3,8 @@ If you found this guide helpful and are feeling extra appreciative, consider sup
  * **Donate me a KO-FI:** https://www.ko-fi.com/kltechvideos
  * **Follow on X (Twitter):** https://x.com/kltechvideos (Help me beat the algorithm! 😂)
  * **Subscribe on YT (YouTube):** https://www.youtube.com/@kltechvideos
+ * **Checkout the Blog for more cool projects!:** https://blog.kltechvideos.co.uk
+ * **Don't forget to let me know what content you are watching or reading on my socials!**
 
 # 🏠 Accessing Home LAN via NordVPN Meshnet
 
