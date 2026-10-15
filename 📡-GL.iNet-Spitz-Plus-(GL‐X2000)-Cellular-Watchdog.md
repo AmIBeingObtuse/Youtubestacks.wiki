@@ -1,5 +1,13 @@
 # 📡 GL.iNet Spitz Plus (GL-X2000) Cellular Watchdog
 
+## Support the Channel ☕
+If you found this guide helpful and are feeling extra appreciative, consider supporting the channel:
+ * **Donate me a KO-FI:** https://www.ko-fi.com/kltechvideos
+ * **Follow on X (Twitter):** https://x.com/kltechvideos (Help me beat the algorithm! 😂)
+ * **Subscribe on YT (YouTube):** https://www.youtube.com/@kltechvideos
+ * **Checkout the Blog for more cool projects!:** https://blog.kltechvideos.co.uk
+ * **Don't forget to let me know what content you are watching or reading on my socials!**
+
 > 🛠️ A tiny cron script that fixes a GL-X2000 bug: after the carrier resets the mobile data session, the router keeps using a **stale IP** for up to **2 hours** with no internet.
 
 ![platform](https://img.shields.io/badge/device-GL--X2000%20Spitz%20Plus-blue) ![firmware](https://img.shields.io/badge/tested-firmware%204.10.0-green) ![shell](https://img.shields.io/badge/shell-BusyBox%20ash-lightgrey)
