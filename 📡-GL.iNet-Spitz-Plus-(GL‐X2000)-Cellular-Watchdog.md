@@ -171,6 +171,9 @@ grep -q cell-watchdog /etc/sysupgrade.conf 2>/dev/null || echo '/usr/bin/cell-wa
 <details>
 <summary>📁 Prefer copying the file?</summary>
 
+File link:
+https://github.com/AmIBeingObtuse/Youtubestacks/blob/6f4c0f655a85598586b0deb1d512e5fd45dc2234/cell-watchdog.sh
+
 ```sh
 scp -O cell-watchdog.sh root@<router-ip>:/usr/bin/
 ```
