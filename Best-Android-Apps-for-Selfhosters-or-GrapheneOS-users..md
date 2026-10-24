@@ -28,7 +28,7 @@ Most are open-source, and their code can be reviewed on GitHub. Most of these ca
 ## 💻 SSH & Homelab Management
 
 *   **[Termius](https://termius.com/index.html):** Not open-source, but in my opinion, it is by far the best Android SSH app out there. It has a slick interface, custom themes, and an AI feature where you type what you want to do on a connected server, and it spits out the command. The built-in snippets, SFTP server, and optional paid sync service are great.
-    *   *Note:* I used `adb` commands to extract the app from my Z Fold7 to my Pixel 10a, but you can also easily grab it via APKPure.
+    *   *Note:* I used `adb` commands to extract the app from my Z Fold7 to my Pixel 10 Pro Fold, but you can also easily grab it via APKPure.
 
 ---
 
