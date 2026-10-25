@@ -18,7 +18,8 @@ Most are open-source, and their code can be reviewed on GitHub. Most of these ca
 
 ## 📁 File Manager
 
-*   **[Material Files](https://github.com/zhanghai/materialfiles):** I needed a file manager that could access my SMB (server storage over Samba) shares. This turned out to be a really great app for that.
+*    **[SambaLite](https://github.com/egdels/SambaLite):** My go-to SMB client if your server is properly locked down. It's open-source, on F-Droid, has no telemetry or third-party connections, and stores your credentials in the Android Keystore. Most importantly, it has per-connection toggles for **Require encryption (SMB3)** and **Require signing**, so it works with Samba servers set to `smb encrypt = required` and SMB 3.1.1 only. Many other Android SMB apps fail against that kind of server with a vague `STATUS_ACCESS_DENIED` error. If you find it useful, consider supporting the developer on **[Ko-fi](https://ko-fi.com/egdels)** ☕
+*   **[Material Files](https://github.com/zhanghai/materialfiles):** A really great all-round file manager that can also access SMB (server storage over Samba) shares. *Note:* it can't connect to shares that require SMB encryption, so if your server enforces encryption, use SambaLite for those shares instead.
 
 ## 📦 App Managers & Installers
 
